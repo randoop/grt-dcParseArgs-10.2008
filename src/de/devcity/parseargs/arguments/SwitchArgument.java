@@ -18,17 +18,23 @@
  */
 
 package de.devcity.parseargs.arguments;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 public class SwitchArgument  extends KeyArgument {
 
 	private boolean isSet;
 	
+	@SideEffectFree
+	@Impure
 	public SwitchArgument(int position, String key, boolean isSet) {
 		super(position, key);
 		this.isSet = isSet;
 	}
 
+	@Pure
 	public boolean isSet() {
 		return isSet;
 	}

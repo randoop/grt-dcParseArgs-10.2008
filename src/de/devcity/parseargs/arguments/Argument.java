@@ -18,19 +18,26 @@
  */
 
 package de.devcity.parseargs.arguments;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 public class Argument implements Comparable<Argument> {
 
 	int position;
 
+	@SideEffectFree
 	public Argument(int position) {
 		this.position = position;
 	}
 
+	@Pure
 	public int getPosition() {
 		return position;
 	}
 
+	@Pure
+	@Impure
 	public int compareTo(Argument arg0) {
 		return position - arg0.getPosition();
 	}

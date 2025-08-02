@@ -19,11 +19,16 @@
 
 
 package de.devcity.parseargs.arguments;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 public class ParameterArgument extends KeyArgument {
 
 	String value;
 	
+	@SideEffectFree
+	@Impure
 	public ParameterArgument(int position, String key, String value) {
 		super(position, key);
 		if(value == null) throw new NullPointerException();
@@ -32,6 +37,7 @@ public class ParameterArgument extends KeyArgument {
 	}
 
 
+	@Pure
 	public String getValue() {
 		return value;
 	}

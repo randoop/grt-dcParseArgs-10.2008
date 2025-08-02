@@ -19,12 +19,17 @@
 
 
 package de.devcity.parseargs.arguments;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 public abstract class KeyArgument extends Argument {
 
 	String key;
 	
+	@SideEffectFree
+	@Impure
 	public KeyArgument(int position, String key) {
 		super(position);
 		if(key == null) throw new NullPointerException();
@@ -32,10 +37,12 @@ public abstract class KeyArgument extends Argument {
 		this.key = key;
 	}
 	
+	@Pure
 	public boolean isLongKey() {
 		return (key.length() > 1);
 	}
 	
+	@Pure
 	public String getKey() {
 		return key;
 	}

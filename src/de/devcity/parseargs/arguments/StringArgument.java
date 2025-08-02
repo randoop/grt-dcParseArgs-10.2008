@@ -18,12 +18,17 @@
  */
 
 package de.devcity.parseargs.arguments;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 public class StringArgument extends Argument {
 	
 	String value;
 
+	@SideEffectFree
+	@Impure
 	public StringArgument(int position, String value) {
 		super(position);
 		if(value == null) throw new NullPointerException();
@@ -31,6 +36,7 @@ public class StringArgument extends Argument {
 		this.value = value;		
 	}
 
+	@Pure
 	public String getValue() {
 		return value;
 	}

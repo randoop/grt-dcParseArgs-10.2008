@@ -19,6 +19,9 @@
 
 package de.devcity.parseargs;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -38,23 +41,28 @@ public class ArgsParser {
 								 * Hier werden bereits geparste Felder mit null überschrieben
 								 */
 
+	@SideEffectFree
 	public ArgsParser() {
 		super();
 	}
 
+	@Impure
 	public ArgsParser(String[] args) {
 		super();
 		this.setArgs(args);
 	}
 
+	@Pure
 	public int getArgsCount() {
 		return args.length;
 	}
 
+	@Pure
 	public String[] getArgs() {
 		return args;
 	}
 
+	@Impure
 	public void setArgs(String[] args) {
 		if (args == null)
 			throw new NullPointerException("args[] cannot be null.");
@@ -68,6 +76,7 @@ public class ArgsParser {
 		}
 	}
 
+	@Pure
 	public int getArgsLeftCount() {
 		int result = 0;
 		for (int i = 0; i < innerArgs.length; ++i)
@@ -76,6 +85,7 @@ public class ArgsParser {
 		return result;
 	}
 
+	@Impure
 	public SwitchArgument parseSwitchArgument(String key) {
 		boolean isLongKey = (key.length() > 1);
 
@@ -110,6 +120,7 @@ public class ArgsParser {
 		return new SwitchArgument(-1, key, false);
 	}
 
+	@Impure
 	public ParameterArgument parseParameterArgument(String key) {
 		boolean isLongKey = (key.length() > 1);
 
@@ -185,6 +196,7 @@ public class ArgsParser {
 		return null;
 	}
 
+	@Impure
 	public List<StringArgument> parseStringArgument() {
 		List<StringArgument> result = new ArrayList<StringArgument>();
 		for (int i = 0; i < args.length; ++i) {
